@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Test Alert</title>
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta charset="utf-8">
+    <script src="prototype.js" language="javascript" type="text/javascript"></script>
+    <script language="Javascript">
+      function testtest(){
+        selectLocation();
+      }
+      function selectLocation(){
+        $.ajax({
+          type:"POST",
+          url:"findlatlong.php",
+        }).done(function(text){
+          var json = $.parseJSON(text);
+          for(var i = 0;i<json.length;i++){
+            var lat = json[i].lat;
+            var lng = json[i].lng;
+            var pname = json[i].pname;
+            //var latlng = new google.maps.LatLng(lat,lng);
+
+            //var makeroption = {map:map,html:"",position:latlng};
+            //var marker = new google.maps.Marker(makeroption);
+
+            alert(lat+ " "+lng);
+            //alert("HelloWorld");
+          }
+          //alert(json[0].lat);
+          //alert(text);
+        });
+      }
+    </script>
+  </head>
+  <body onload="testtest();">
+    
+  </body>
+</html>

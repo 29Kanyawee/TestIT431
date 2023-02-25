@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+  <head>
+    <title>Simple Map</title>
+    <script type="text/javascript" src="http://maps.google.com/maps/api/js?key=AIzaSyCIpoQOU_ul49XmlRopCBFJY2AgNPDyIAU&callback=initMap"
+    async defer></script>
+    <script type="text/javascript" src="http://maps.google.com/maps/api/js?sensor=true"></script>
+    <script type="text/javascript" src="jquery-1.11.2.min.js"></script>
+    <!--<script src="prototype.js" language="javascript" type="text/javascript"></script>-->
+    <script language="Javascript">
+
+      var map;
+      var infowindow;
+      var makers = [];
+      function setupMap(){
+        var myOptions = {
+          zoom: 12,
+          center: new google.maps.LatLng(8.1689847,99.6768397),
+          mapTypeId: google.maps.MapTypeId.ROADMAP
+        };
+        map = new google.maps.Map(document.getElementById('map_canvas'),myOptions);
+        //selectLocation();
+
+        infowindow = new google.maps.infoWindow();
+        var lat = [8.1803931,8.1615096,8.168144,8.167282,8.1677821,8.148915,8.163712,8.170455,8.170498,8.1689847,8.168401];
+        var lng = [99.6782788,99.6871517,99.679429,99.679780,99.6779925,99.697212,99.6776064,99.701420,99.676315,99.6768397,99.685219];
+        var pname = ["ชุมชนเขาปรีดี","ชุมชนท่าแพใต้","ตลาดโต้รุ่ง","ถนนชนปรีดา","สวนหลวงร9","บ้านในหวัง","ถนนชัยชุมพล","ท่าแพเหนือ","โคกสะท้อน","สำนักงานเทศบาล","ยุทธศาสตร์"];
+        for(i = 0;i<lat.length;i++){
+          var latlng = new google.maps.LatLng(lat[i],lng[i]);
+          var makeroption = {map:map,html:pname[i],position:latlng};
+          var marker = new google.maps.Marker(makeroption);
+
+          google.maps.event.addListener(marker,'click',function(e){
+            infowindow.setContent(this.html);
+            infowindow.open(map,this);
+          });            
+        }
+
+
+        //var makeroption = {map:map,html:"",position:latlng};
+        //var marker = new google.maps.Marker(makeroption);
+      }
+      var makers = [];
+      function selectLocation(){
+        $.ajax({
+          type:"POST",
+          url:"findlatlong.php",
+        }).done(function(text){
+          var json = $.parseJSON(text);
+          for(var i = 0;i<json.length;i++){
+            var lat = json[i].lat;
+            var lng = json[i].lng;
+            var pname = json[i].pname;
+            var latlng = new google.maps.LatLng(lat,lng);
+
+            var makeroption = {map:map,html:"",position:latlng};
+            var marker = new google.maps.Marker(makeroption);
+
+            //alert(lat+ " "+lng);
+          }
+          //alert(json[0].lat);
+          //alert(text);
+        });
+      }
+    </script>
+  </head>
+  <body onload="setupMap()">
+    <div id="map_canvas" style="width:1200px;height:500px"></div>
+  </body>
+</html>
